@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Style Hub - Stylish Name & Bio Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: #0f0c29;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 16px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            padding: 20px 0;
+        }
+        header h1 {
+            font-size: 28px;
+            background: linear-gradient(90deg, #ff416c, #ff4b2b, #f9d423);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
+        }
+        header p {
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+        .ad-box {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px dashed rgba(255, 255, 255, 0.25);
+            border-radius: 10px;
+            padding: 14px;
+            text-align: center;
+            font-size: 12px;
+            color: #94a3b8;
+            margin: 16px 0;
+        }
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .tab-btn.active {
+            background: linear-gradient(90deg, #ff416c, #ff4b2b);
+            box-shadow: 0 4px 15px rgba(255, 65, 108, 0.4);
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(0, 0, 0, 0.35);
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+            margin-bottom: 16px;
+        }
+        input[type="text"]::placeholder {
+            color: #94a3b8;
+        }
+        .result-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            gap: 10px;
+        }
+        .result-text {
+            font-size: 15px;
+            word-break: break-word;
+            line-height: 1.4;
+        }
+        .copy-btn {
+            background: #22c55e;
+            color: #000;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .copy-btn:active {
+            transform: scale(0.95);
+        }
+        .hidden {
+            display: none;
+        }
+        footer {
+            text-align: center;
+            margin-top: 28px;
+            font-size: 12px;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔥 Pro Style Hub</h1>
+            <p>Best Stylish Names & Attitude Bios for Games, Instagram & Facebook</p>
+        </header>
+
+        <!-- TOP AD SLOT: Yahan baad mein apna AdSense / Adsterra code lagayein -->
+        <div class="ad-box">
+            Advertisement Space (728x90 / Responsive Ad)
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('names')">🎮 Stylish Names</button>
+            <button class="tab-btn" onclick="switchTab('bios')">✨ Attitude Bios</button>
+        </div>
+
+        <!-- Stylish Name Generator Section -->
+        <div id="names-section" class="card">
+            <input type="text" id="nameInput" placeholder="Apna naam yahan likhein (e.g. Raja)" oninput="generateNames()">
+            <div id="nameResults" class="result-list"></div>
+        </div>
+
+        <!-- Attitude & Gaming Bios Section -->
+        <div id="bios-section" class="card hidden">
+            <div id="bioResults" class="result-list"></div>
+        </div>
+
+        <!-- BOTTOM AD SLOT: Yahan baad mein apna AdSense / Adsterra code lagayein -->
+        <div class="ad-box">
+            Advertisement Space (Square / Banner Ad)
+        </div>
+
+        <footer>
+            <p>© 2026 Pro Style Hub | Free Tool for Gamers & Creators</p>
+        </footer>
+    </div>
+
+    <script>
+        const templates = [
+            name => `꧁༒☬${name}☬༒꧂`,
+            name => `★彡[${name}]彡★`,
+            name => `『${name}』ツ`,
+            name => `⚡ ${name} ᴮᴼˢˢ ⚡`,
+            name => `亗 『${name}』 亗`,
+            name => `♛ ${name} ♛`,
+            name => `꧁☆*κɪɴɢ*☆${name}☆꧂`,
+            name => `父 ${name} 父`,
+            name => `×͜× ᴄʀɪᴍɪɴᴀʟ ${name}`,
+            name => `メ ${name} 々`
+        ];
+
+        const bios = [
+            "Silence is my attitude, self-respect is my identity. ⚡",
+            "Play smart, stay humble, win silent. 🎮🔥",
+            "Not everyone deserves to know the real me. 👑",
+            "Solo player in a crowded world. 🦅",
+            "I don't compete, I set the standard. ✨",
+            "Respect is earned, never begged. 💯",
+            "Headshots only. No mercy. 亗"
+        ];
+
+        function generateNames() {
+            const raw = document.getElementById('nameInput').value.trim() || 'Legend';
+            const container = document.getElementById('nameResults');
+            container.innerHTML = '';
+
+            templates.forEach(fn => {
+                const styled = fn(raw);
+                container.appendChild(createItem(styled));
+            });
+        }
+
+        function loadBios() {
+            const container = document.getElementById('bioResults');
+            container.innerHTML = '';
+            bios.forEach(bio => {
+                container.appendChild(createItem(bio));
+            });
+        }
+
+        function createItem(text) {
+            const div = document.createElement('div');
+            div.className = 'result-item';
+
+            const span = document.createElement('span');
+            span.className = 'result-text';
+            span.textContent = text;
+
+            const btn = document.createElement('button');
+            btn.className = 'copy-btn';
+            btn.textContent = 'Copy';
+            btn.onclick = () => {
+                navigator.clipboard.writeText(text);
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = 'Copy', 1500);
+            };
+
+            div.appendChild(span);
+            div.appendChild(btn);
+            return div;
+        }
+
+        function switchTab(tab) {
+            const btns = document.querySelectorAll('.tab-btn');
+            const namesSec = document.getElementById('names-section');
+            const biosSec = document.getElementById('bios-section');
+
+            if (tab === 'names') {
+                btns[0].classList.add('active');
+                btns[1].classList.remove('active');
+                namesSec.classList.remove('hidden');
+                biosSec.classList.add('hidden');
+            } else {
+                btns[1].classList.add('active');
+                btns[0].classList.remove('active');
+                biosSec.classList.remove('hidden');
+                namesSec.classList.add('hidden');
+            }
+        }
+
+        // Initial load
+        generateNames();
+        loadBios();
+    </script>
+</body>
+</html>
